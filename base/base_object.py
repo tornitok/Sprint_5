@@ -1,4 +1,5 @@
 from selenium.webdriver import Keys
+from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.ui import WebDriverWait
@@ -50,15 +51,6 @@ class BaseObject:
             elements = self.driver.find_elements(*locator)
 
         return len(elements)
-
-    def wait_for_data_update(self, locator: tuple[str, str], expected_value: str) -> bool:
-        try:
-            self.wait.until(
-                ec.text_to_be_present_in_element(locator, expected_value)
-            )
-            return True
-        except Exception:
-            return False
 
     def send_keys(self, locator: tuple[str, str], value: str, is_visible=True) -> None:
         if is_visible:
